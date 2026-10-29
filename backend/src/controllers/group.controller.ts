@@ -1,0 +1,124 @@
+import type { Request, Response } from "express";
+import pool from "../db/database_es.js";
+import type { Group } from "../types/types.js";
+import { parseId } from "../utils/parseId.js";
+
+export async function getAllGroups(req: Request, res: Response) {
+    try {
+        const result = await pool.query<Group>(`
+            SELECT * FROM groups
+            ORDER BY groups.id
+        `)
+
+        res.status(200).json(result.rows);
+    } catch (error) {
+        console.error('Can not retrive groups table: ', error);
+
+        res.status(500).json({
+            error: 'Failed to retrive groups table.'
+        });
+    }
+}
+
+export async function createGroup(req: Request, res: Response) {
+    const { name } = req.body;
+
+    if (typeof name !== 'string' || name.trim() === '') {
+        res.status(400).json({ error: 'name is required' })
+        return;
+    }
+
+    try {
+        const result = await pool.query<Group>(`
+            INSERT INTO groups (name)
+            VALUES ($1)  
+            RETURNING *
+        `, [name.trim()]);
+        res.status(201).json(result.rows[0]);
+    } catch (error) {
+        console.error('Can not create a new group: ', error);
+        res.status(500).json({
+            error: 'Failed to create a new group.'
+        });
+    }
+}
+
+export async function updateGroup(req: Request, res: Response) {
+    const { name } = req.body;
+    const id = typeof req.params.id === 'string'
+        ? parseId(req.params.id)
+        : null;
+
+    if (id === null) {
+        res.status(400).json({
+            error: 'Invalid group ID.',
+        });
+        return;
+    }
+
+    if (typeof name !== 'string' || name.trim() === '') {
+        res.status(400).json({ error: 'name is required.' });
+        return;
+    }
+
+    try {
+        const result = await pool.query<Group>(
+            `
+            UPDATE groups
+            SET name = $1
+            WHERE id = $2
+            RETURNING *
+        `, [name.trim(), id]);
+
+        if (result.rows.length === 0) {
+            res.status(404).json({
+                error: 'Group not found.',
+            });
+            return;
+        }
+        res.status(200).json(result.rows[0]);
+    } catch (error) {
+        console.error('Cannot update group:', error);
+        res.status(500).json({
+            error: 'Failed to update group.',
+        });
+    }
+}
+
+export async function deleteGroup(req: Request, res: Response) {
+    const id = typeof req.params.id === 'string' 
+        ? parseId(req.params.id)
+        : null;
+    if (id === null) {
+        res.status(400).json({
+            error: 'Invalid group ID.',
+        });
+        return;
+    }
+
+    try {
+        const result = await pool.query(`
+            DELETE FROM groups
+            WHERE id = $1
+        `, [id])
+
+        if (result.rowCount === 0) {
+            res.status(404).json({ error: 'Group not found.' })
+            return;
+        }
+
+        res.status(200).json({
+            message: 'Deleted successfully.'
+        })
+    } catch (error: any) {
+        if (error.code === '23503') {
+            res.status(409).json({ error: 'Group still has expenses.' })
+            return;
+        }
+
+        console.error('Cannot delete group:', error);
+        res.status(500).json({
+            error: 'Failed to delete group.',
+        });
+    }
+}
