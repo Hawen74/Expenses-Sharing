@@ -18,7 +18,6 @@ export type Individual = {
 
 export type Expense = {
     id: number;
-    group_id: number;
     title: string;
     detail: string;
     amount: number;

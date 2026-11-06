@@ -16,7 +16,7 @@ export async function getAllExpenses(req: Request, res: Response) {
 
 // POST /expense
 export async function createExpense(req: Request, res: Response) {
-    const { group_id, title, detail, amount, created_by } = req.body;
+    const { title, detail, amount, created_by } = req.body;
 
     if (typeof title !== 'string' || title.trim() === '') {
         res.status(400).json({ error: 'title is required.' });
@@ -30,17 +30,17 @@ export async function createExpense(req: Request, res: Response) {
     try {
         const result = await pool.query<Expense>(
             `
-            INSERT INTO expenses (group_id, title, detail, amount, created_by)
-            VALUES ($1, $2, $3, $4, $5)
+            INSERT INTO expenses (title, detail, amount, created_by)
+            VALUES ($2, $3, $4, $5)
             RETURNING *
             `,
-            [group_id, title.trim(), detail, amount, created_by]
+            [title.trim(), detail, amount, created_by]
         );
         res.status(201).json(result.rows[0]);
     } catch (error: any) {
         // 23503 = group_id or created_by does not exist
         if (error.code === '23503') {
-            res.status(400).json({ error: 'Invalid group_id or created_by.' });
+            res.status(400).json({ error: 'Created_by.' });
             return;
         }
         console.error('Cannot create expense:', error);
@@ -51,7 +51,7 @@ export async function createExpense(req: Request, res: Response) {
 // PUT /expense/:id
 export async function updateExpense(req: Request, res: Response) {
     const id = typeof req.params.id === 'string' ? parseId(req.params.id) : null;
-    const { group_id, title, detail, amount, created_by } = req.body;
+    const {title, detail, amount, created_by } = req.body;
 
     if (id === null) {
         res.status(400).json({ error: 'Invalid expense ID.' });
@@ -70,8 +70,7 @@ export async function updateExpense(req: Request, res: Response) {
         const result = await pool.query<Expense>(
             `
             UPDATE expenses
-            SET group_id = $1,
-                title = $2,
+            SET title = $2,
                 detail = $3,
                 amount = $4,
                 created_by = $5,
@@ -79,7 +78,7 @@ export async function updateExpense(req: Request, res: Response) {
             WHERE id = $6
             RETURNING *
             `,
-            [group_id, title.trim(), detail, amount, created_by, id]
+            [title.trim(), detail, amount, created_by, id]
         );
 
         if (result.rows.length === 0) {
@@ -89,7 +88,7 @@ export async function updateExpense(req: Request, res: Response) {
         res.status(200).json(result.rows[0]);
     } catch (error: any) {
         if (error.code === '23503') {
-            res.status(400).json({ error: 'Invalid group_id or created_by.' });
+            res.status(400).json({ error: 'Created_by.' });
             return;
         }
         console.error('Cannot update expense:', error);

@@ -1,0 +1,143 @@
+
+/* Main page */
+.expense_form_page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px;
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+.expense_form_header {
+    margin-bottom: 30px;
+}
+
+.expense_form_header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.expense_form_header p {
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Form container */
+.expense_form_container {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+/* Create and Update buttons */
+.expense_form_actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.expense_form_actions button {
+    padding: 10px 22px;
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    background: white;
+    color: #16a34a;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expense_form_actions button:hover {
+    background: #16a34a;
+    color: white;
+}
+
+/* Form */
+.expense_form_container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form_group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form_group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form_group input,
+.form_group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form_group input:focus,
+.form_group textarea:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.form_group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Submit button */
+.expense_form_container form button[type="submit"] {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #16a34a;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expense_form_container form button[type="submit"]:hover {
+    background: #15803d;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .expense_form_page {
+        padding: 20px 16px;
+    }
+
+    .expense_form_container {
+        padding: 20px;
+    }
+}
+
+.expense_form_header button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #64748b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.expense_form_header button:hover {
+    background-color: #475569;
+    transform: translateY(-2px);
+}
+
+.expense_form_header button:active {
+    transform: translateY(0);
+}
