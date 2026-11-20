@@ -1,6 +1,7 @@
 services:
+  # PostgreSQL Database
   db:
-    image: postgres:17 # image: downloads and runs PostgreSQL version 17.
+    image: postgres:17
     container_name: expenses-sharing-db
     restart: unless-stopped
     environment:
@@ -10,11 +11,41 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data # volumes: preserves database data even if the container is removed.
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d expenses_sharing"]
+      test: [ "CMD-SHELL", "pg_isready -U postgresql -d expenses_sharing" ]
       interval: 5s
       timeout: 5s
       retries: 5
+      start_period: 10s
+
+  # Node.js + Express Backend
+  backend:
+    build: ./backend
+    container_name: expenses-sharing-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: expenses_sharing
+      DB_USER: postgresql
+      DB_PASSWORD: postgresql
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # React + Vite Frontend
+  frontend:
+    build: ./frontend
+    container_name: expenses-sharing-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:

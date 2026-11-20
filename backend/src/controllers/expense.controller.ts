@@ -1,7 +1,8 @@
 import pool from '../db/database_es.js'
-import type { Expense } from '../types/types.js';
+import type { Expense, ExpenseInput } from '../types/types.js';
 import type { Request, Response } from 'express';
 import { parseId } from '../utils/parseId.js';
+import { group } from 'node:console';
 
 // GET /expense
 export async function getAllExpenses(req: Request, res: Response) {
@@ -16,33 +17,29 @@ export async function getAllExpenses(req: Request, res: Response) {
 
 // POST /expense
 export async function createExpense(req: Request, res: Response) {
-    const { title, detail, amount, created_by } = req.body;
+    const { title, detail, total } = req.body;
 
     if (typeof title !== 'string' || title.trim() === '') {
         res.status(400).json({ error: 'title is required.' });
         return;
     }
-    if (typeof amount !== 'number' || !Number.isFinite(amount)) {
+
+    if (typeof total !== 'number' || !Number.isFinite(total)) {
         res.status(400).json({ error: 'amount must be a number.' });
         return;
     }
 
     try {
-        const result = await pool.query<Expense>(
+        const result = await pool.query<ExpenseInput>(
             `
-            INSERT INTO expenses (title, detail, amount, created_by)
-            VALUES ($2, $3, $4, $5)
+            INSERT INTO expenses (title, detail, total)
+            VALUES ($1, $2, $3)
             RETURNING *
             `,
-            [title.trim(), detail, amount, created_by]
+            [title.trim(), detail, total]
         );
         res.status(201).json(result.rows[0]);
     } catch (error: any) {
-        // 23503 = group_id or created_by does not exist
-        if (error.code === '23503') {
-            res.status(400).json({ error: 'Created_by.' });
-            return;
-        }
         console.error('Cannot create expense:', error);
         res.status(500).json({ error: 'Failed to create expense.' });
     }
@@ -51,17 +48,24 @@ export async function createExpense(req: Request, res: Response) {
 // PUT /expense/:id
 export async function updateExpense(req: Request, res: Response) {
     const id = typeof req.params.id === 'string' ? parseId(req.params.id) : null;
-    const {title, detail, amount, created_by } = req.body;
+    const { title, detail, total } = req.body;
 
     if (id === null) {
         res.status(400).json({ error: 'Invalid expense ID.' });
         return;
     }
+
     if (typeof title !== 'string' || title.trim() === '') {
         res.status(400).json({ error: 'title is required.' });
         return;
     }
-    if (typeof amount !== 'number' || !Number.isFinite(amount)) {
+
+    if (typeof detail !== 'string' || detail.trim() === '') {
+        res.status(400).json({ error: 'Detail is required.' });
+        return;
+    }
+
+    if (typeof total !== 'number' || !Number.isFinite(total)) {
         res.status(400).json({ error: 'amount must be a number.' });
         return;
     }
@@ -70,15 +74,14 @@ export async function updateExpense(req: Request, res: Response) {
         const result = await pool.query<Expense>(
             `
             UPDATE expenses
-            SET title = $2,
-                detail = $3,
-                amount = $4,
-                created_by = $5,
+            SET title = $1,
+                detail = $2,
+                total = $3,
                 updated_at = CURRENT_TIMESTAMP
-            WHERE id = $6
+            WHERE id = $4
             RETURNING *
             `,
-            [title.trim(), detail, amount, created_by, id]
+            [title.trim(), detail, total, id]
         );
 
         if (result.rows.length === 0) {
@@ -87,10 +90,6 @@ export async function updateExpense(req: Request, res: Response) {
         }
         res.status(200).json(result.rows[0]);
     } catch (error: any) {
-        if (error.code === '23503') {
-            res.status(400).json({ error: 'Created_by.' });
-            return;
-        }
         console.error('Cannot update expense:', error);
         res.status(500).json({ error: 'Failed to update expense.' });
     }
@@ -108,9 +107,9 @@ export async function deleteExpense(req: Request, res: Response) {
     try {
         const result = await pool.query(`DELETE FROM expenses WHERE id = $1`, [id]);
 
-        if (result.rowCount === 0) {
-            res.status(404).json({ error: 'Expense not found.' });
-            return;
+        if (result.rowCount === null || result.rowCount === 0) {
+            return res.status(404).json({ error: 'Expense not found.' });
+            
         }
         res.status(200).json({ message: 'Deleted successfully.' });
     } catch (error) {

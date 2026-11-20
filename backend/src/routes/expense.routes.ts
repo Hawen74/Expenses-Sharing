@@ -4,8 +4,8 @@ import { getAllExpenses, createExpense, updateExpense, deleteExpense } from "../
 const router = Router();
 
 router.get('/', getAllExpenses);
-router.post('/', createExpense);
-router.put('/:id', updateExpense);
+router.post('/create', createExpense);
+router.put('/update/:id', updateExpense);
 router.delete('/:id', deleteExpense);
 
 export default router;
