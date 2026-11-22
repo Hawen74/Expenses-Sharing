@@ -1,20 +1,51 @@
-import React, { useState } from 'react';
-import { createExpense, deleteExpense, updateExpense } from '../services/expense.service';
+import React, { useEffect, useState } from 'react';
+import { createExpense, getExpenseById, updateExpense } from '../services/expense.service';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../css/expensecreateupdate.css';
-import type { Expense, ExpenseInput } from '../types/types';
+import type { ExpenseInput } from '../types/types';
 const ExpenseCreateUpdate = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const [mode, setMode] = useState(id !== undefined ? 'Update' : 'Create');
+    const [mode, setMode] = useState<'Create' | 'Update'>(id !== undefined ? 'Update' : 'Create');
 
     const initialData: ExpenseInput = {
         title: '',
         detail: '',
-        total: 0,
-        group_id: 0
+        total: 0
     }
+
     const [data, setData] = useState<ExpenseInput>(initialData);
+
+    useEffect(() => {
+        console.log('useEffect is running');
+        console.log('Current ID:', id);
+
+        if (!id) {
+            console.log('No expense ID found');
+            return;
+        }
+
+        async function fetchExpense() {
+            try {
+                const expense = await getExpenseById(Number(id));
+
+                console.log('API returned:', expense);
+
+                setData({
+                    title: expense.title,
+                    detail: expense.detail ?? '',
+                    total: Number(expense.total)
+                });
+
+                console.log('Expense data received successfully');
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        }
+
+        fetchExpense();
+    }, [id]);
 
     function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const { name, value } = e.target;
@@ -92,7 +123,7 @@ const ExpenseCreateUpdate = () => {
                     }
                 </div>
 
-                <form onSubmit={handleSubmit}>  
+                <form onSubmit={handleSubmit}>
                     <div className="form_group">
                         <label htmlFor="title">
                             Title
@@ -104,6 +135,7 @@ const ExpenseCreateUpdate = () => {
                             name="title"
                             placeholder="Enter a title."
                             onChange={handleChange}
+                            value={data.title}
                         />
                     </div>
 
@@ -117,6 +149,7 @@ const ExpenseCreateUpdate = () => {
                             name="detail"
                             placeholder="Describe details."
                             onChange={handleChange}
+                            value={data.detail}
                         />
                     </div>
 
@@ -133,6 +166,7 @@ const ExpenseCreateUpdate = () => {
                             min="0"
                             step="0.01"
                             onChange={handleChange}
+                            value={data.total}
                         />
                     </div>
 

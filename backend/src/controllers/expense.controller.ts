@@ -4,7 +4,7 @@ import type { Request, Response } from 'express';
 import { parseId } from '../utils/parseId.js';
 import { group } from 'node:console';
 
-// GET /expense
+// GET /expenses
 export async function getAllExpenses(req: Request, res: Response) {
     try {
         const result = await pool.query<Expense>(`SELECT * FROM expenses ORDER BY id`);
@@ -12,6 +12,30 @@ export async function getAllExpenses(req: Request, res: Response) {
     } catch (error) {
         console.error('Cannot get expenses:', error);
         res.status(500).json({ error: 'Failed to get expenses.' });
+    }
+}
+
+// GET /expenses/:id
+export async function getExpenseById(req: Request, res: Response) {
+    const id = typeof req.params.id === 'string'
+        ? parseId(req.params.id)
+        : null;
+
+    if (id === null) {
+        return res.status(400).json({ error: 'Invalid expense ID.' });
+    }
+
+    try {
+        const result = await pool.query<Expense>(`SELECT * FROM expenses WHERE id = $1`, [id])
+        
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: 'Expense not found.' });
+        }
+
+        return res.status(200).json(result.rows[0]);
+    } catch (error) {
+        console.error('Cannot get an expense by ID:', error);
+        res.status(500).json({ error: 'Failed to get an expense by ID.' });
     }
 }
 
@@ -109,7 +133,7 @@ export async function deleteExpense(req: Request, res: Response) {
 
         if (result.rowCount === null || result.rowCount === 0) {
             return res.status(404).json({ error: 'Expense not found.' });
-            
+
         }
         res.status(200).json({ message: 'Deleted successfully.' });
     } catch (error) {

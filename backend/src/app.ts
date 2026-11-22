@@ -22,6 +22,12 @@ app.use('/', healthRoute);
 app.use('/expenses', expenseRoutes);
 app.use('/groups', groupRoutes);
 app.use('/individuals', individualRoutes)
+app.post('/expenses/create', (req, res) => {
+    console.log('TEST ROUTE HIT');
+    res.status(200).json({
+        message: 'Expense route is working!'
+    });
+});
 app.use(notFound);
 
 export default app;

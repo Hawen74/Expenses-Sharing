@@ -7,6 +7,12 @@ export async function getAllExpenses() {
     return response.data;
 }
 
+// GET BY ID
+export async function getExpenseById(id: number) {
+    const response = await api.get<Expense>(`/expenses/${id}`);
+    return response.data;
+}
+
 // POST
 export async function createExpense(data: ExpenseInput) {
     const response = await api.post<Expense>('/expenses/create', data);
