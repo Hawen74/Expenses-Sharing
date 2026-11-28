@@ -20,6 +20,30 @@ export async function getAllGroups(req: Request, res: Response) {
     }
 }
 
+// GET /expenses/:id
+export async function getGroupById(req: Request, res: Response) {
+    const id = typeof req.params.id === 'string'
+        ? parseId(req.params.id)
+        : null;
+
+    if (id === null) {
+        return res.status(400).json({ error: 'Invalid expense ID.' });
+    }
+
+    try {
+        const result = await pool.query<Group>(`SELECT * FROM groups WHERE id = $1`, [id])
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: 'Group not found.' });
+        }
+
+        return res.status(200).json(result.rows[0]);
+    } catch (error) {
+        console.error('Cannot get a group by ID:', error);
+        res.status(500).json({ error: 'Failed to get a group by ID.' });
+    }
+}
+
 export async function createGroup(req: Request, res: Response) {
     const { name } = req.body;
 
@@ -86,7 +110,7 @@ export async function updateGroup(req: Request, res: Response) {
 }
 
 export async function deleteGroup(req: Request, res: Response) {
-    const id = typeof req.params.id === 'string' 
+    const id = typeof req.params.id === 'string'
         ? parseId(req.params.id)
         : null;
     if (id === null) {

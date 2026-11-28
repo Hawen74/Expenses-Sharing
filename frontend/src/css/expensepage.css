@@ -206,3 +206,18 @@
         width: 100%;
     }
 }
+
+/* Back to Home Button */
+
+.expense_header .back_button {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.expense_header .back_button:hover {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+}

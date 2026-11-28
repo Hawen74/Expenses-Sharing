@@ -13,3 +13,13 @@ export interface ExpenseInput {
     detail: string;
     total: number;
 }
+
+export interface Group {
+    id: number;
+    name: string;
+    created_at: Date;
+};
+
+export interface GroupInput {
+    name: string;
+}

@@ -34,7 +34,7 @@ const ExpensePage = () => {
         try {
             const response: unknown = await getAllExpenses();
             const expenses = Array.isArray(response)
-                ? response
+                ? response  
                 : (response as { data?: unknown })?.data;
 
             setExpenses(Array.isArray(expenses) ? expenses as Expense[] : []);
@@ -83,6 +83,14 @@ const ExpensePage = () => {
                 <button type="button" onClick={() => navigate('/expenses/create')}>
                     Create
                 </button>
+
+                <button
+                    type="button"
+                    className="back_button"
+                    onClick={() => navigate('/')}
+                >
+                    ← Back to Home
+                </button>
             </header>
 
             {/* Expense List */}
@@ -109,8 +117,6 @@ const ExpensePage = () => {
                             {/* Expense Information */}
                             <div className="expense_info">
                                 <h3>{e.title}</h3>
-
-                                <p>Number: {e.id}</p>
 
                                 <p>Detail: {e.detail}</p>
 

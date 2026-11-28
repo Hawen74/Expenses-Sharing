@@ -1,0 +1,179 @@
+
+/* ==============================
+   Main Homepage
+============================== */
+
+.homepage {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+}
+
+/* ==============================
+   Homepage Header
+============================== */
+
+.homepage_header {
+    margin-bottom: 45px;
+}
+
+.homepage_header h1 {
+    margin: 0 0 12px;
+    color: #111827;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.homepage_header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   Dashboard Section
+============================== */
+
+.homepage_section h2 {
+    margin-bottom: 22px;
+    color: #111827;
+    font-size: 22px;
+}
+
+/* ==============================
+   Dashboard Cards
+============================== */
+
+.homepage_menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.homepage_card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.homepage_card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Card Icon
+============================== */
+
+.homepage_icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 10px;
+    font-size: 30px;
+}
+
+/* ==============================
+   Card Information
+============================== */
+
+.homepage_card_info {
+    flex: 1;
+    min-width: 0;
+}
+
+.homepage_card_info h3 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 19px;
+}
+
+.homepage_card_info p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   Card Button
+============================== */
+
+.homepage_card button {
+    flex-shrink: 0;
+    padding: 11px 18px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.homepage_card button:hover {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 650px) {
+    .homepage {
+        padding: 20px 16px;
+    }
+
+    .homepage_header {
+        margin-bottom: 30px;
+    }
+
+    .homepage_header h1 {
+        font-size: 26px;
+    }
+
+    .homepage_card {
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .homepage_icon {
+        width: 55px;
+        height: 55px;
+        font-size: 25px;
+    }
+
+    .homepage_card_info h3 {
+        font-size: 17px;
+    }
+
+    .homepage_card_info p {
+        font-size: 13px;
+    }
+
+    .homepage_card button {
+        width: 100%;
+    }
+}

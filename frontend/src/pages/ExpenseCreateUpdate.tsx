@@ -17,8 +17,6 @@ const ExpenseCreateUpdate = () => {
     const [data, setData] = useState<ExpenseInput>(initialData);
 
     useEffect(() => {
-        console.log('useEffect is running');
-        console.log('Current ID:', id);
 
         if (!id) {
             console.log('No expense ID found');
@@ -29,15 +27,11 @@ const ExpenseCreateUpdate = () => {
             try {
                 const expense = await getExpenseById(Number(id));
 
-                console.log('API returned:', expense);
-
                 setData({
                     title: expense.title,
                     detail: expense.detail ?? '',
                     total: Number(expense.total)
                 });
-
-                console.log('Expense data received successfully');
 
             } catch (error) {
                 console.error('Fetch error:', error);
@@ -79,8 +73,6 @@ const ExpenseCreateUpdate = () => {
         try {
             const { title, detail, total } = data;
             const expense = await updateExpense(Number(id), { title, detail, total });
-
-            console.log('Updated:', expense);
             navigate('/expenses');
 
         } catch (error) {

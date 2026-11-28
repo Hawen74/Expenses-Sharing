@@ -1,0 +1,263 @@
+
+/* ==============================
+   Main Group Page
+============================== */
+
+.group_page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+/* ==============================
+   Page Header
+============================== */
+
+.group_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.group_header_info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.group_header_info h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #111827;
+}
+
+.group_header_info p {
+    color: #6b7280;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ==============================
+   Header Actions
+============================== */
+
+.group_header_actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* General Header Buttons */
+
+.group_header_actions button {
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Back to Home */
+
+.back_button {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.back_button:hover {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+/* Create Group */
+
+.create_button {
+    background: #16a34a;
+    color: white;
+    border: 1px solid #16a34a;
+}
+
+.create_button:hover {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+/* ==============================
+   Group Section
+============================== */
+
+.group_section {
+    margin-top: 20px;
+}
+
+.group_section > h2 {
+    font-size: 21px;
+    margin: 0 0 20px;
+    color: #111827;
+}
+
+/* ==============================
+   Group List
+============================== */
+
+.group_list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ==============================
+   Group Item
+============================== */
+
+.group_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.group_item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Group Information
+============================== */
+
+.group_info {
+    flex: 1;
+    min-width: 0;
+}
+
+.group_info h3 {
+    font-size: 19px;
+    margin: 0 0 16px;
+    color: #111827;
+}
+
+.group_info p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* ==============================
+   Group Actions
+============================== */
+
+.group_actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.group_actions button {
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Update Button */
+
+.update_button {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.update_button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Delete Button */
+
+.delete_button {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.delete_button:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 650px) {
+
+    .group_page {
+        padding: 20px 16px;
+    }
+
+    .group_header {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+
+    .group_header_info {
+        min-width: 0;
+    }
+
+    .group_header_info h1 {
+        font-size: 26px;
+    }
+
+    .group_header_actions {
+        width: 100%;
+    }
+
+    .group_header_actions button {
+        flex: 1;
+    }
+
+    .group_item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .group_info {
+        width: 100%;
+    }
+
+    .group_info h3 {
+        font-size: 17px;
+    }
+
+    .group_actions {
+        width: 100%;
+    }
+
+    .group_actions button {
+        flex: 1;
+    }
+}
