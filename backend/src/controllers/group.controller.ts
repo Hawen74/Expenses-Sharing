@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import pool from "../db/database_es.js";
-import type { Group } from "../types/types.js";
+import type { Group, GroupInput } from "../types/types.js";
 import { parseId } from "../utils/parseId.js";
 
 export async function getAllGroups(req: Request, res: Response) {
@@ -45,7 +45,7 @@ export async function getGroupById(req: Request, res: Response) {
 }
 
 export async function createGroup(req: Request, res: Response) {
-    const { name } = req.body;
+    const { name, purpose } = req.body;
 
     if (typeof name !== 'string' || name.trim() === '') {
         res.status(400).json({ error: 'name is required' })
@@ -53,11 +53,11 @@ export async function createGroup(req: Request, res: Response) {
     }
 
     try {
-        const result = await pool.query<Group>(`
-            INSERT INTO groups (name)
-            VALUES ($1)  
+        const result = await pool.query<GroupInput>(`
+            INSERT INTO groups (name, purpose)
+            VALUES ($1, $2)  
             RETURNING *
-        `, [name.trim()]);
+        `, [name.trim(), purpose]);
         res.status(201).json(result.rows[0]);
     } catch (error) {
         console.error('Can not create a new group: ', error);
@@ -68,7 +68,7 @@ export async function createGroup(req: Request, res: Response) {
 }
 
 export async function updateGroup(req: Request, res: Response) {
-    const { name } = req.body;
+    const { name, purpose } = req.body;
     const id = typeof req.params.id === 'string'
         ? parseId(req.params.id)
         : null;
@@ -86,13 +86,13 @@ export async function updateGroup(req: Request, res: Response) {
     }
 
     try {
-        const result = await pool.query<Group>(
+        const result = await pool.query<GroupInput>(
             `
             UPDATE groups
-            SET name = $1
-            WHERE id = $2
+            SET name = $1, purpose = $2
+            WHERE id = $3
             RETURNING *
-        `, [name.trim(), id]);
+        `, [name.trim(), purpose, id]);
 
         if (result.rows.length === 0) {
             res.status(404).json({

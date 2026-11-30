@@ -5,6 +5,12 @@ export interface Group {
     id: number;
     name: string;
     created_at: Date;
+    purpose: string | null;
+};
+
+export interface GroupInput {
+    name: string;
+    purpose: string | null;
 };
 
 export interface Group_Member {

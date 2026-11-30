@@ -1,9 +1,9 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../css/groupcreateupdate.css';
 import type { GroupInput } from '../types/types';
-import { createGroup, updateGroup } from '../services/group.service';
+import { createGroup, getGroupById, updateGroup } from '../services/group.service';
 
 const GroupCreateUpdate = () => {
     const { id } = useParams();
@@ -12,10 +12,11 @@ const GroupCreateUpdate = () => {
     const isUpdate = Boolean(id);
 
     const [data, setData] = useState<GroupInput>({
-        name: ''
+        name: '',
+        purpose: ''
     });
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const { name, value } = e.target;
 
         setData(prev => ({
@@ -43,8 +44,7 @@ const GroupCreateUpdate = () => {
         }
 
         try {
-            const { name } = data;
-            const group = await updateGroup(Number(id), { name });
+            const group = await updateGroup(Number(id), data);
             navigate('/groups');
 
         } catch (error) {
@@ -61,6 +61,29 @@ const GroupCreateUpdate = () => {
             await handleUpdateGroup();
         }
     }
+
+    useEffect(() => {
+        if (!id) {
+            console.log('No group ID found');
+            return;
+        }
+
+        async function fetchExpense() {
+            try {
+                const group = await getGroupById(Number(id));
+
+                setData({
+                    name: group.name,
+                    purpose: group.purpose ?? ''
+                });
+
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        }
+
+        fetchExpense();
+    }, [id])
 
     return (
         <main className="group_form_page">
@@ -104,6 +127,22 @@ const GroupCreateUpdate = () => {
                             name="name"
                             placeholder="Enter your group's name"
                             value={data.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="group_form_group">
+                        <label htmlFor="name">
+                            Group Purpose
+                        </label>
+
+                        <input
+                            type="text"
+                            id="purpose"
+                            name="purpose"
+                            placeholder="Enter your group's purpose"
+                            value={data.purpose}
                             onChange={handleChange}
                             required
                         />

@@ -41,3 +41,7 @@ CREATE TABLE IF NOT EXISTS groups_members (
         ON DELETE CASCADE,
     PRIMARY KEY (group_id, member_id)
 );
+
+    -- Update groups table
+    ALTER TABLE groups
+    ADD COLUMN purpose TEXT;

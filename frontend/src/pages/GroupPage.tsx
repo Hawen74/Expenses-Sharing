@@ -106,6 +106,8 @@ const GroupPage = () => {
                             <div className="group_info">
                                 <h3>{group.name}</h3>
 
+                                <p>{group.purpose}</p>
+
                                 <p>
                                     Created at:{' '}
                                     {new Date(group.created_at).toLocaleDateString('en-US', {
