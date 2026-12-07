@@ -1,6 +1,8 @@
 CREATE TABLE IF NOT EXISTS members (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(100) NOT NULL
+    name VARCHAR(100) NOT NULL,
+    gender VARCHAR(10) NOT NULL
+        CHECK (gender IN ('male', 'female'))
 );
 
 CREATE TABLE IF NOT EXISTS groups (

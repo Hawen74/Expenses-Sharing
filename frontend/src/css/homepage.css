@@ -177,3 +177,232 @@
         width: 100%;
     }
 }
+/* ==============================
+   Dashboard Overview
+============================== */
+
+.dashboard_overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 35px 0;
+}
+
+/* Panels */
+
+.dashboard_overview_panel {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+}
+
+/* Panel Header */
+
+.dashboard_overview_header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.dashboard_overview_header h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: #111827;
+}
+
+.dashboard_overview_header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* Header Icons */
+
+.dashboard_overview_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.expense_icon {
+    background: #eff6ff;
+}
+
+.group_icon {
+    background: #f3e8ff;
+}
+
+/* Lists */
+
+.dashboard_overview_list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* Expense Item */
+
+.dashboard_expense_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dashboard_expense_item:hover {
+    border-color: #bfdbfe;
+    background: #f9fbff;
+}
+
+/* Expense Main */
+
+.dashboard_item_main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.dashboard_item_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f9fafb;
+    font-size: 20px;
+}
+
+.dashboard_item_info {
+    min-width: 0;
+}
+
+.dashboard_item_info h3,
+.dashboard_group_info h3 {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.dashboard_item_info p,
+.dashboard_group_info p {
+    margin: 0 0 8px;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dashboard_item_info span,
+.dashboard_group_info span {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+/* Expense Amount */
+
+.dashboard_expense_amount {
+    flex-shrink: 0;
+    color: #16a34a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Group Item */
+
+.dashboard_group_item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 11px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dashboard_group_item:hover {
+    border-color: #bfdbfe;
+    background: #f9fbff;
+}
+
+/* Group Icon */
+
+.dashboard_group_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #f5f3ff;
+    font-size: 21px;
+}
+
+/* Group Information */
+
+.dashboard_group_info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Arrow */
+
+.dashboard_group_arrow {
+    color: #9ca3af;
+    font-size: 22px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.dashboard_group_item:hover .dashboard_group_arrow {
+    color: #2563eb;
+    transform: translateX(3px);
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 850px) {
+    .dashboard_overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard_overview_panel {
+        padding: 16px;
+    }
+
+    .dashboard_expense_item,
+    .dashboard_group_item {
+        padding: 12px;
+    }
+
+    .dashboard_expense_amount {
+        font-size: 13px;
+    }
+
+    .dashboard_item_icon,
+    .dashboard_group_icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+}

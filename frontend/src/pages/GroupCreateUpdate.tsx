@@ -44,7 +44,7 @@ const GroupCreateUpdate = () => {
         }
 
         try {
-            const group = await updateGroup(Number(id), data);
+            await updateGroup(Number(id), data);
             navigate('/groups');
 
         } catch (error) {
@@ -63,11 +63,8 @@ const GroupCreateUpdate = () => {
     }
 
     useEffect(() => {
-        if (!id) {
-            console.log('No group ID found');
-            return;
-        }
-
+        if (!id) return;
+        
         async function fetchExpense() {
             try {
                 const group = await getGroupById(Number(id));

@@ -17,11 +17,7 @@ const ExpenseCreateUpdate = () => {
     const [data, setData] = useState<ExpenseInput>(initialData);
 
     useEffect(() => {
-
-        if (!id) {
-            console.log('No expense ID found');
-            return;
-        }
+        if (!id) return;
 
         async function fetchExpense() {
             try {
@@ -54,9 +50,7 @@ const ExpenseCreateUpdate = () => {
 
     async function handleCreateExpense() {
         try {
-            const expense = await createExpense(data);
-
-            console.log('Created:', expense);
+            await createExpense(data);
             navigate('/expenses');
 
         } catch (error) {

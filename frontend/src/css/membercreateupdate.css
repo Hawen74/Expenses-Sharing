@@ -1,0 +1,338 @@
+
+/* =========================
+   PAGE
+========================= */
+
+.member_form_page {
+    min-height: 100vh;
+    padding: 40px;
+    background-color: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.member_form_page * {
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.member_form_header {
+    margin-bottom: 30px;
+}
+
+.member_form_back_button {
+    padding: 11px 18px;
+
+    background-color: white;
+    color: #334155;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.member_form_back_button:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.member_form_container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+
+    padding: 35px;
+
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================
+   FORM TITLE
+========================= */
+
+.member_form_title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.member_form_icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    background-color: #ecfdf5;
+    border-radius: 50%;
+
+    font-size: 32px;
+}
+
+.member_form_title h1 {
+    margin: 0 0 10px;
+
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.member_form_title p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.member_form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.member_form_group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.member_form_group > label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Name Input */
+
+.member_form_group input[type="text"] {
+    width: 100%;
+    padding: 13px 15px;
+
+    background-color: white;
+    color: #1e293b;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.member_form_group input[type="text"]::placeholder {
+    color: #94a3b8;
+}
+
+.member_form_group input[type="text"]:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+
+/* =========================
+   GENDER OPTIONS
+========================= */
+
+.gender_options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.gender_option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.gender_option:hover {
+    border-color: #86efac;
+    background-color: #f0fdf4;
+}
+
+
+/* Hide default radio */
+
+.gender_option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    accent-color: #16a34a;
+    cursor: pointer;
+}
+
+
+/* Selected Gender */
+
+.gender_option_selected {
+    background-color: #f0fdf4;
+    border-color: #16a34a;
+
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.08);
+}
+
+
+/* Gender Icon */
+
+.gender_option_icon {
+    font-size: 24px;
+}
+
+
+/* Gender Text */
+
+.gender_option_text {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.member_form_actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 10px;
+}
+
+
+/* Cancel Button */
+
+.member_cancel_button {
+    padding: 12px 20px;
+
+    background-color: white;
+    color: #475569;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.member_cancel_button:hover {
+    background-color: #f1f5f9;
+}
+
+
+/* Create / Update Button */
+
+.member_submit_button {
+    padding: 12px 20px;
+
+    background-color: #16a34a;
+    color: white;
+
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.member_submit_button:hover {
+    background-color: #15803d;
+    border-color: #15803d;
+    transform: translateY(-1px);
+}
+
+.member_submit_button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+    .member_form_page {
+        padding: 20px;
+    }
+
+    .member_form_container {
+        padding: 25px 20px;
+    }
+
+    .member_form_title h1 {
+        font-size: 24px;
+    }
+
+    .gender_options {
+        grid-template-columns: 1fr;
+    }
+
+    .member_form_actions {
+        flex-direction: column-reverse;
+        width: 100%;
+    }
+
+    .member_form_actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .member_form_page {
+        padding: 15px;
+    }
+
+    .member_form_container {
+        padding: 20px 15px;
+    }
+}

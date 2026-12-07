@@ -7,58 +7,46 @@ import type { Group } from '../types/types';
 
 const GroupPage = () => {
     const navigate = useNavigate();
-
-    // const groupData = [
-    //   {
-    //     id: 1,
-    //     name: 'Tet',
-    //     created_at: new Date('2026-01-01')
-    //   },
-    //   {
-    //     id: 2,
-    //     name: 'Choi Lop',
-    //     created_at: new Date('2026-01-02')
-    //   }
-    // ];
-
-    async function fetchGroups() {
-        try {
-            const result = await getAllGroups();
-            setGroups(result);
-        } catch (error) {
-            console.error('Failed to fetch expenses:', error);
-        }
-    }
-
     const [groups, setGroups] = useState<Group[]>([]);
 
     useEffect(() => {
-        fetchGroups();
-    }, [])
-
-    async function handleDelete(id: number) {
-            if (!id) {
-                console.error('Expense ID is required.');
-                return;
-            }
-    
-            const confirmed = window.confirm(
-                'You want to delete this expense?'
-            );
-    
-            if (!confirmed) return;
-    
+        async function fetchGroups() {
             try {
-                await deleteGroup(Number(id));
-    
-                console.log('Expense deleted successfully.');
-                navigate('/groups')
-    
+                const result = await getAllGroups();
+                setGroups(result);
             } catch (error) {
-                console.error('Failed to delete an expense:', error);
+                console.error('Failed to fetch groups:', error);
             }
         }
-    
+
+        fetchGroups();
+    }, []);
+
+    async function handleDelete(id: number) {
+        if (!id || id <= 0) {
+            console.error('Group ID is required.');
+            return;
+        }
+
+        const confirmed = window.confirm(
+            'Are you sure you want to delete this group?'
+        );
+
+        if (!confirmed) return;
+
+        try {
+            await deleteGroup(Number(id));
+            setGroups((preGroups) => (
+                preGroups.filter((group) => group.id != id)
+            ));
+
+            console.log('Group deleted successfully.');
+
+        } catch (error) {
+            console.error('Failed to delete group:', error);
+        }
+    }
+
 
     return (
         <main className="group_page">
@@ -96,52 +84,68 @@ const GroupPage = () => {
             <section className="group_section">
                 <h2>All Groups</h2>
 
-                <div className="group_list">
-                    {groups.map((group) => (
-                        <article
-                            className="group_item"
-                            key={group.id}
+                {groups.length === 0 ? (
+                    <div className="member_empty_state">
+                        <h3>No Groups yet</h3>
+                        <p>Add your first group to get started.</p>
+
+                        <button
+                            type="button"
+                            className="member_add_button"
+                            onClick={() => navigate('/groups/create')}
                         >
-                            {/* Group Information */}
-                            <div className="group_info">
-                                <h3>{group.name}</h3>
+                            + Create Group
+                        </button>
+                    </div>
+                ) : (
+                    <div className="group_list">
+                        {groups.map((group) => (
+                            <article
+                                className="group_item"
+                                key={group.id}
+                            >
+                                {/* Group Information */}
+                                <div className="group_info">
+                                    <h3>{group.name}</h3>
 
-                                <p>{group.purpose}</p>
+                                    <p>{group.purpose}</p>
 
-                                <p>
-                                    Created at:{' '}
-                                    {new Date(group.created_at).toLocaleDateString('en-US', {
-                                        month: 'short',
-                                        day: 'numeric',
-                                        year: 'numeric'
-                                    })}
-                                </p>
-                            </div>
+                                    <p>
+                                        Created at:{' '}
+                                        {new Date(group.created_at).toLocaleDateString('en-US', {
+                                            month: 'short',
+                                            day: 'numeric',
+                                            year: 'numeric'
+                                        })}
+                                    </p>
+                                </div>
 
-                            {/* Group Actions */}
-                            <div className="group_actions">
-                                <button
-                                    type="button"
-                                    className="update_button"
-                                    onClick={() => navigate(`/groups/update/${group.id}`)}
-                                >
-                                    Update
-                                </button>
+                                {/* Group Actions */}
+                                <div className="group_actions">
+                                    <button
+                                        type="button"
+                                        className="update_button"
+                                        onClick={() => navigate(`/groups/update/${group.id}`)}
+                                    >
+                                        Update
+                                    </button>
 
-                                <button
-                                    type="button"
-                                    className="delete_button"
-                                    onClick={() => handleDelete(group.id)}
-                                >
-                                    Delete
-                                </button>
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                                    <button
+                                        type="button"
+                                        className="delete_button"
+                                        onClick={() => handleDelete(group.id)}
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
+
             </section>
 
-        </main>
+        </main >
     );
 };
 

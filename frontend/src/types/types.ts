@@ -25,3 +25,14 @@ export interface GroupInput {
     name: string;
     purpose: string;
 }
+
+export interface Member {
+    id: Number
+    name: string;
+    gender: 'male' | 'female';
+}
+
+export interface MemberInput {
+    name: string;
+    gender: 'male' | 'female' | '';
+}

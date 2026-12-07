@@ -1,0 +1,495 @@
+
+/* =========================
+   MEMBER PAGE
+========================= */
+
+.member_page {
+    min-height: 100vh;
+    padding: 40px;
+    background-color: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.member_page * {
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.member_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.member_header_text h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.member_header_text p {
+    margin: 0;
+    font-size: 15px;
+    color: #64748b;
+}
+
+
+/* Back Home Button */
+
+.member_back_button {
+    padding: 11px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: white;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.member_back_button:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   SUMMARY CARD
+========================= */
+
+.member_summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 350px;
+    padding: 25px;
+    margin-bottom: 35px;
+
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.member_summary_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+
+    background-color: #ecfdf5;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+.member_summary_info h2 {
+    margin: 0 0 5px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.member_summary_info p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================
+   MEMBER LIST SECTION
+========================= */
+
+.member_list_section {
+    width: 100%;
+}
+
+.member_list_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.member_list_header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.member_list_header p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.member_list_header_actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.member_count {
+    padding: 7px 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================
+   ADD MEMBER BUTTON
+========================= */
+
+.member_add_button {
+    padding: 11px 18px;
+
+    background-color: #16a34a;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.member_add_button:hover {
+    background-color: #15803d;
+    transform: translateY(-1px);
+}
+
+.member_add_button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   MEMBER GRID
+========================= */
+
+.member_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =========================
+   MEMBER CARD
+========================= */
+
+.member_card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding: 22px;
+
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    transition: 0.2s ease;
+}
+
+.member_card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   MEMBER AVATAR
+========================= */
+
+.member_avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.member_avatar_0 {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.member_avatar_1 {
+    background-color: #fce7f3;
+    color: #db2777;
+}
+
+.member_avatar_2 {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.member_avatar_3 {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+
+/* =========================
+   MEMBER INFORMATION
+========================= */
+
+.member_info {
+    flex: 1;
+    min-width: 100px;
+}
+
+.member_info h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.member_id {
+    margin: 0 0 10px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* =========================
+   GENDER BADGES
+========================= */
+
+.gender_badge {
+    display: inline-block;
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.gender_male {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.gender_female {
+    background-color: #fce7f3;
+    color: #be185d;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.member_actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.member_actions button {
+    flex: 1;
+    padding: 9px 12px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* Edit */
+
+.member_edit_button {
+    border: 1px solid #bfdbfe;
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.member_edit_button:hover {
+    background-color: #dbeafe;
+}
+
+
+/* Delete */
+
+.member_delete_button {
+    border: 1px solid #fecaca;
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+.member_delete_button:hover {
+    background-color: #fee2e2;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.member_empty_state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 20px;
+
+    background-color: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.member_empty_icon {
+    margin-bottom: 15px;
+    font-size: 45px;
+}
+
+.member_empty_state h3 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 20px;
+}
+
+.member_empty_state p {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+    .member_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .member_page {
+        padding: 30px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+    .member_page {
+        padding: 20px;
+    }
+
+    .member_header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member_header_text h1 {
+        font-size: 26px;
+    }
+
+    .member_summary {
+        width: 100%;
+        max-width: none;
+    }
+
+    .member_list_header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member_list_header_actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .member_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member_card {
+        padding: 18px;
+    }
+
+    .member_actions {
+        width: 100%;
+    }
+
+    .member_actions button {
+        padding: 10px;
+    }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+    .member_page {
+        padding: 15px;
+    }
+
+    .member_list_header_actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member_add_button {
+        width: 100%;
+    }
+
+    .member_card {
+        gap: 12px;
+    }
+}

@@ -25,6 +25,11 @@ export interface Member {
     gender: 'male' | 'female';
 }
 
+export interface MemberInput {
+    name: string;
+    gender: 'male' | 'female';
+}
+
 export interface Expense {
     id: number;
     title: string;

@@ -20,7 +20,7 @@ export async function getAllGroups(req: Request, res: Response) {
     }
 }
 
-// GET /expenses/:id
+// GET /groups/:id
 export async function getGroupById(req: Request, res: Response) {
     const id = typeof req.params.id === 'string'
         ? parseId(req.params.id)
