@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../css/membercreateupdate.css';
-import { createMember, getMemberById, updateMember } from '../services/member.service';
-import type { MemberInput } from '../types/types';
+import '../../css/groups/groupcreateupdate.css';
+import { createMember, getMemberById, updateMember } from '../../services/member.service';
+import type { MemberInput } from '../../types/types';
 
 const MemberCreateUpdate = () => {
   const navigate = useNavigate();

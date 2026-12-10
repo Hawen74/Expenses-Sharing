@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { createExpense, getExpenseById, updateExpense } from '../services/expense.service';
+import { createExpense, getExpenseById, updateExpense } from '../../services/expense.service';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../css/expensecreateupdate.css';
-import type { ExpenseInput } from '../types/types';
+import '../../css/expenses/expensecreateupdate.css';
+import type { ExpenseInput } from '../../types/types';
 const ExpenseCreateUpdate = () => {
     const { id } = useParams();
     const navigate = useNavigate();

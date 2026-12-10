@@ -19,33 +19,33 @@ services:
       retries: 5
       start_period: 10s
 
-  # Node.js + Express Backend
-  backend:
-    build: ./backend
-    container_name: expenses-sharing-backend
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    environment:
-      PORT: 3000
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_NAME: expenses_sharing
-      DB_USER: postgresql
-      DB_PASSWORD: postgresql
-    depends_on:
-      db:
-        condition: service_healthy
+  # # Node.js + Express Backend
+  # backend:
+  #   build: ./backend
+  #   container_name: expenses-sharing-backend
+  #   restart: unless-stopped
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     PORT: 3000
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_NAME: expenses_sharing
+  #     DB_USER: postgresql
+  #     DB_PASSWORD: postgresql
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
 
-  # React + Vite Frontend
-  frontend:
-    build: ./frontend
-    container_name: expenses-sharing-frontend
-    restart: unless-stopped
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
+  # # React + Vite Frontend
+  # frontend:
+  #   build: ./frontend
+  #   container_name: expenses-sharing-frontend
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - backend
 
 volumes:
   postgres_data:

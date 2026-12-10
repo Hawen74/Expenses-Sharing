@@ -1,12 +1,15 @@
-
 import { useNavigate } from 'react-router-dom';
 import '../css/homepage.css';
 import { getAllExpenses } from '../services/expense.service';
 import { getAllGroups } from '../services/group.service';
 import type { Expense, Group } from '../types/types';
+import { useEffect, useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
+import '../css/theme.css';
 
 const Homepage = () => {
     const navigate = useNavigate();
+    const { theme, toggleTheme } = useTheme();
 
     const menuItems = [
         {
@@ -19,72 +22,49 @@ const Homepage = () => {
         }
     ];
 
-    let threeExpenses: Expense[] = [
-        {
-            id: 1,
-            title: 'Dinner',
-            detail: 'Dinner at an Italian restaurant',
-            total: 85.50,
-            created_at: new Date('2026-12-01T18:30:00'),
-            updated_at: new Date('2026-12-01T18:30:00'),
-            group_id: 1
-        },
-        {
-            id: 2,
-            title: 'Groceries',
-            detail: 'Weekly grocery shopping',
-            total: 42.75,
-            created_at: new Date('2026-12-02T12:00:00'),
-            updated_at: new Date('2026-12-02T12:00:00'),
-            group_id: 2
-        },
-        {
-            id: 3,
-            title: 'Movie Tickets',
-            detail: 'Tickets for weekend movie night',
-            total: 36.00,
-            created_at: new Date('2026-12-03T20:15:00'),
-            updated_at: new Date('2026-12-03T20:15:00'),
-            group_id: 3
-        }
-    ];
+    const [threeExpenses, setThreeExpenses] = useState<Expense[]>([]);
+    const [threeGroups, setThreeGroups] = useState<Group[]>([]);
 
-    let threeGroups: Group[] = [
-        {
-            id: 1,
-            name: 'Weekend Trip',
-            created_at: new Date('2026-11-20T10:00:00'),
-            purpose: 'Sharing expenses for our weekend getaway.'
-        },
-        {
-            id: 2,
-            name: 'Roommates',
-            created_at: new Date('2026-11-25T14:30:00'),
-            purpose: 'Managing rent, groceries, and household bills.'
-        },
-        {
-            id: 3,
-            name: 'Movie Friends',
-            created_at: new Date('2026-11-28T16:45:00'),
-            purpose: null
-        }
-    ];
+    useEffect(() => {
+        async function fetchInfo() {
+            try {
+                const [expenses, groups] = await Promise.all([
+                    getAllExpenses(),
+                    getAllGroups()
+                ]);
 
-    async function fetchInfo() {
-        threeExpenses = await getAllExpenses();
-        threeGroups = await getAllGroups();
-    }
+                setThreeExpenses(expenses.slice(0, 3));
+                setThreeGroups(groups.slice(0, 3));
+            } catch (error) {
+                console.error('Failed to fetch dashboard data:', error);
+            }
+        }
+
+        fetchInfo()
+    }, [])
+
 
     return (
         <main className="homepage">
             <header className="homepage_header">
-                <h1>Expense Sharing App</h1>
-                <p>Manage your groups, members, and shared expenses in one place.</p>
+                <div className="homepage_header_info">
+                    <h1>Expense Sharing App</h1>
+                    <p>Manage your groups, members, and shared expenses in one place.</p>
+                </div>
+                <button
+                    type="button"
+                    className="theme_toggle"
+                    onClick={toggleTheme}
+                    aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+                    title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+                >
+                    {theme === 'light' ? '🌙' : '☀️'}
+                </button>
             </header>
 
             <section className="homepage_section">
                 <h2>Dashboard</h2>
-
+                <button onClick={() => navigate('/expenses/1')}> Test Page </button>
 
                 <div className="dashboard_overview">
                     {/* Expenses */}
@@ -93,10 +73,10 @@ const Homepage = () => {
                             <div className="dashboard_overview_icon expense_icon">
                                 💰
                             </div>
-                            <div>
+                            <button onClick={() => navigate('/expenses')}>
                                 <h2>Recent Expenses</h2>
                                 <p>Your latest shared expenses</p>
-                            </div>
+                            </button>
                         </header>
 
                         <div className="dashboard_overview_list">
@@ -104,6 +84,7 @@ const Homepage = () => {
                                 <article
                                     className="dashboard_expense_item"
                                     key={expense.id}
+                                    onClick={() => navigate(`/expenses/${expense.id}`)}
                                 >
                                     <div className="dashboard_item_main">
                                         <div className="dashboard_item_icon">
@@ -114,13 +95,17 @@ const Homepage = () => {
                                             <h3>{expense.title}</h3>
                                             <p>{expense.detail}</p>
                                             <span>
-                                                {expense.created_at.toLocaleDateString()}
+                                                {new Date(expense.created_at).toLocaleDateString('en-GB', {
+                                                    day: '2-digit',
+                                                    month: 'short',
+                                                    year: 'numeric',
+                                                }).replace(/ /g, '-')}
                                             </span>
                                         </div>
                                     </div>
 
                                     <div className="dashboard_expense_amount">
-                                        ${expense.total.toFixed(2)}
+                                        ${Number(expense.total).toFixed(2)}
                                     </div>
                                 </article>
                             ))}
@@ -133,10 +118,10 @@ const Homepage = () => {
                             <div className="dashboard_overview_icon group_icon">
                                 👥
                             </div>
-                            <div>
+                            <button onClick={() => navigate('/groups')}>
                                 <h2>Your Groups</h2>
                                 <p>Your expense-sharing communities</p>
-                            </div>
+                            </button>
                         </header>
 
                         <div className="dashboard_overview_list">
@@ -157,7 +142,11 @@ const Homepage = () => {
                                         </p>
 
                                         <span>
-                                            Created {group.created_at.toLocaleDateString()}
+                                            {new Date(group.created_at).toLocaleDateString('en-GB', {
+                                                day: '2-digit',
+                                                month: 'short',
+                                                year: 'numeric',
+                                            }).replace(/ /g, '-')}
                                         </span>
                                     </div>
 

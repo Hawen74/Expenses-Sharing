@@ -1,9 +1,9 @@
 
 import { useNavigate } from 'react-router-dom';
-import '../css/grouppage.css';
-import { deleteGroup, getAllGroups } from '../services/group.service';
+import '../../css/groups/grouppage.css';
+import { deleteGroup, getAllGroups } from '../../services/group.service';
 import { useEffect, useState } from 'react';
-import type { Group } from '../types/types';
+import type { Group } from '../../types/types';
 
 const GroupPage = () => {
     const navigate = useNavigate();
@@ -64,18 +64,18 @@ const GroupPage = () => {
                 <div className="group_header_actions">
                     <button
                         type="button"
-                        className="back_button"
-                        onClick={() => navigate('/')}
-                    >
-                        ← Back to Home
-                    </button>
-
-                    <button
-                        type="button"
                         className="create_button"
                         onClick={() => navigate('/groups/create')}
                     >
                         + Create Group
+                    </button>
+                    
+                    <button
+                        type="button"
+                        className="back_button"
+                        onClick={() => navigate('/')}
+                    >
+                        ← Back to Home
                     </button>
                 </div>
             </header>

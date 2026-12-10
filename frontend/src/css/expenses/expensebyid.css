@@ -1,0 +1,144 @@
+
+.expense-detail-page {
+    min-height: 100vh;
+    padding: 40px 24px;
+    background: #eef2f7;
+    font-family: Arial, sans-serif;
+    color: #111827;
+}
+
+.expense-detail-card {
+    max-width: 720px;
+    margin: 40px auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+    overflow: hidden;
+}
+
+/* Header */
+.expense-detail-header {
+    padding: 36px;
+    background: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.expense-detail-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.expense-detail-header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.expense-detail-header p {
+    margin: 12px 0 0;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Content */
+.expense-detail-content {
+    padding: 36px;
+}
+
+.expense-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 0;
+    border-bottom: 1px solid #dbe3ed;
+}
+
+.expense-detail-item:first-child {
+    padding-top: 0;
+}
+
+.expense-detail-name {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.expense-detail-value {
+    color: #111827;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Total amount */
+.expense-detail-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 28px 0;
+    padding: 26px;
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 14px;
+}
+
+.expense-detail-total span {
+    color: #1e3a8a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.expense-detail-total strong {
+    color: #1d4ed8;
+    font-size: 30px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .expense-detail-page {
+        padding: 20px 14px;
+    }
+
+    .expense-detail-card {
+        margin: 16px auto;
+        border-radius: 14px;
+    }
+
+    .expense-detail-header,
+    .expense-detail-content {
+        padding: 24px;
+    }
+
+    .expense-detail-header h1 {
+        font-size: 25px;
+    }
+
+    .expense-detail-header p {
+        font-size: 14px;
+    }
+
+    .expense-detail-value {
+        font-size: 16px;
+    }
+
+    .expense-detail-total {
+        padding: 20px;
+    }
+
+    .expense-detail-total strong {
+        font-size: 23px;
+    }
+}

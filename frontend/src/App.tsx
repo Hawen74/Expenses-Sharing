@@ -1,11 +1,12 @@
 import { Routes, Route } from 'react-router-dom'
-import ExpensePage from './pages/ExpensePage'
-import ExpenseCreateUpdate from './pages/ExpenseCreateUpdate'
+import ExpensePage from './pages/expenses/ExpensePage'
+import ExpenseCreateUpdate from './pages/expenses/ExpenseCreateUpdate'
 import Homepage from './pages/Homepage'
-import GroupPage from './pages/GroupPage'
-import GroupCreateUpdate from './pages/GroupCreateUpdate'
-import MemberPage from './pages/MemberPage'
-import MemberCreateUpdate from './pages/MemberCreateUpdate'
+import GroupPage from './pages/groups/GroupPage'
+import GroupCreateUpdate from './pages/groups/GroupCreateUpdate'
+import MemberPage from './pages/members/MemberPage'
+import MemberCreateUpdate from './pages/members/MemberCreateUpdate'
+import ExpenseById from './pages/expenses/ExpenseById'
 
 const App = () => {
   return (
@@ -15,9 +16,15 @@ const App = () => {
         element={<Homepage />}
       />
 
+      {/* Expenses Page */}
       <Route
         path="/expenses"
         element={<ExpensePage />}
+      />
+      
+      <Route 
+        path='/expenses/:id'
+        element={<ExpenseById />}
       />
 
       <Route
@@ -30,6 +37,7 @@ const App = () => {
         element={<ExpenseCreateUpdate />}
       />
 
+      {/* Groups Page */}
       <Route 
         path="/groups"
         element={<GroupPage />}
@@ -45,6 +53,7 @@ const App = () => {
         element={<GroupCreateUpdate />}
       />
 
+      {/* Members Page */}
       <Route 
         path="/members"
         element={<MemberPage />}

@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../css/memberpage.css';
-import type { Member } from '../types/types';
-import { deleteMember, getAllMembers,  } from '../services/member.service';
+import '../../css/members/memberpage.css';
+import type { Member } from '../../types/types';
+import { deleteMember, getAllMembers,  } from '../../services/member.service';
 
 const MemberPage = () => {
   const navigate = useNavigate();

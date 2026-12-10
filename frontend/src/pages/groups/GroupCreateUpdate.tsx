@@ -1,9 +1,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import '../css/groupcreateupdate.css';
-import type { GroupInput } from '../types/types';
-import { createGroup, getGroupById, updateGroup } from '../services/group.service';
+import '../../css/groups/groupcreateupdate.css';
+import type { GroupInput } from '../../types/types';
+import { createGroup, getGroupById, updateGroup } from '../../services/group.service';
 
 const GroupCreateUpdate = () => {
     const { id } = useParams();

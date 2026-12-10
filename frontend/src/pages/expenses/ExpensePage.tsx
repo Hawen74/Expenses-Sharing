@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-import '../css/expensepage.css';
-import type { Expense } from '../types/types';
-import { getAllExpenses, deleteExpense } from '../services/expense.service';
+import '../../css/expenses/expensepage.css';
+import type { Expense } from '../../types/types';
+import { getAllExpenses, deleteExpense } from '../../services/expense.service';
 import { useEffect, useState } from 'react';
 const ExpensePage = () => {
     const navigate = useNavigate();
@@ -119,6 +119,7 @@ const ExpensePage = () => {
                             <article
                                 className="expense_item"
                                 key={e.id}
+                                onClick={() => navigate(`/expenses/${e.id}`)}
                             >
                                 {/* Expense Actions */}
                                 <div className="expense_actions">
