@@ -27,7 +27,7 @@ export async function getGroupById(req: Request, res: Response) {
         : null;
 
     if (id === null) {
-        return res.status(400).json({ error: 'Invalid expense ID.' });
+        return res.status(400).json({ error: 'Invalid Group ID.' });
     }
 
     try {

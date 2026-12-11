@@ -1,0 +1,150 @@
+
+.group-detail-page {
+    min-height: 100vh;
+    padding: 40px 24px;
+    background: #eef2f7;
+    font-family: Arial, sans-serif;
+    color: #111827;
+}
+
+.group-detail-card {
+    max-width: 720px;
+    margin: 40px auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.10);
+    overflow: hidden;
+}
+
+/* Header */
+.group-detail-header {
+    padding: 36px;
+    background: #f8fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.group-detail-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.group-detail-header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.group-detail-header p {
+    margin: 12px 0 0;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Content */
+.group-detail-content {
+    padding: 36px;
+}
+
+.group-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 0;
+    border-bottom: 1px solid #dbe3ed;
+}
+
+.group-detail-item:first-child {
+    padding-top: 0;
+}
+
+.group-detail-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.group-detail-name {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.group-detail-value {
+    color: #111827;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .group-detail-page {
+        padding: 20px 14px;
+    }
+
+    .group-detail-card {
+        margin: 16px auto;
+        border-radius: 14px;
+    }
+
+    .group-detail-header,
+    .group-detail-content {
+        padding: 24px;
+    }
+
+    .group-detail-header h1 {
+        font-size: 25px;
+    }
+
+    .group-detail-header p {
+        font-size: 14px;
+    }
+
+    .group-detail-value {
+        font-size: 16px;
+    }
+}
+
+
+.group-detail-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 12px 20px;
+
+    background: #1d4ed8;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.group-detail-back-button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+.group-detail-back-button:active {
+    transform: translateY(0);
+}
+
+.group-detail-back-button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}

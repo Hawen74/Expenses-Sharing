@@ -7,6 +7,7 @@ import GroupCreateUpdate from './pages/groups/GroupCreateUpdate'
 import MemberPage from './pages/members/MemberPage'
 import MemberCreateUpdate from './pages/members/MemberCreateUpdate'
 import ExpenseById from './pages/expenses/ExpenseById'
+import GroupById from './pages/groups/GroupById'
 
 const App = () => {
   return (
@@ -41,6 +42,11 @@ const App = () => {
       <Route 
         path="/groups"
         element={<GroupPage />}
+      />
+
+      <Route 
+        path='/groups/:id'
+        element={<GroupById />}
       />
 
       <Route 

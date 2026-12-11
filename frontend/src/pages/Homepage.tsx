@@ -64,7 +64,7 @@ const Homepage = () => {
 
             <section className="homepage_section">
                 <h2>Dashboard</h2>
-                <button onClick={() => navigate('/expenses/1')}> Test Page </button>
+                <button onClick={() => navigate(`/groups/$id`)}> Test Page </button>
 
                 <div className="dashboard_overview">
                     {/* Expenses */}
@@ -73,9 +73,16 @@ const Homepage = () => {
                             <div className="dashboard_overview_icon expense_icon">
                                 💰
                             </div>
-                            <button onClick={() => navigate('/expenses')}>
-                                <h2>Recent Expenses</h2>
-                                <p>Your latest shared expenses</p>
+                            <button
+                                type="button"
+                                className="dashboard_navigation_button"
+                                onClick={() => navigate('/expenses')}
+                            >
+                                <div>
+                                    <h2>Recent Expenses</h2>
+                                    <p>Your latest shared expenses</p>
+                                </div>
+                                <span>View All →</span>
                             </button>
                         </header>
 
@@ -118,9 +125,16 @@ const Homepage = () => {
                             <div className="dashboard_overview_icon group_icon">
                                 👥
                             </div>
-                            <button onClick={() => navigate('/groups')}>
-                                <h2>Your Groups</h2>
-                                <p>Your expense-sharing communities</p>
+                            <button
+                                type="button"
+                                className="dashboard_navigation_button"
+                                onClick={() => navigate('/groups')}
+                            >
+                                <div>
+                                    <h2>Your Groups</h2>
+                                    <p>Your expense-sharing communities</p>
+                                </div>
+                                <span>View All →</span>
                             </button>
                         </header>
 
@@ -129,6 +143,7 @@ const Homepage = () => {
                                 <article
                                     className="dashboard_group_item"
                                     key={group.id}
+                                    onClick={() => navigate(`/groups/${group.id}`)}
                                 >
                                     <div className="dashboard_group_icon">
                                         👨‍👩‍👧‍👦

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getExpenseById } from '../../services/expense.service'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import type { Expense } from '../../types/types'
 import '../../css/expenses/expensebyid.css'
 
 const ExpenseById = () => {
     const { id } = useParams()
     const [expense, setExpense] = useState<Expense>()
+    const navigate = useNavigate();
 
     useEffect(() => {
         document.getElementById('expense-detail')?.scrollIntoView({
@@ -30,6 +31,12 @@ const ExpenseById = () => {
                     <span className="expense-detail-label">EXPENSE DETAILS</span>
                     <h1>Expense Information</h1>
                     <p>View the details of your shared expense.</p>
+                    <button
+                        className="group-detail-back-button"
+                        onClick={() => navigate('/expenses')}
+                    >
+                        ← Back to Expenses
+                    </button>
                 </div>
 
                 <div className="expense-detail-content">
