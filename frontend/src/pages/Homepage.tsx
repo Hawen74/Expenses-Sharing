@@ -64,7 +64,7 @@ const Homepage = () => {
 
             <section className="homepage_section">
                 <h2>Dashboard</h2>
-                <button onClick={() => navigate(`/groups/$id`)}> Test Page </button>
+                <button onClick={() => navigate(`/groups/38`)}> Test Page </button>
 
                 <div className="dashboard_overview">
                     {/* Expenses */}

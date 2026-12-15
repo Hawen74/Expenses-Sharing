@@ -66,6 +66,11 @@ const GroupById = () => {
                 ) : (
                     <p>Loading group information...</p>
                 )}
+
+                <div>
+                    <p>All expenses belong to the group</p>
+                    
+                </div>
             </div>
         </div>
     );

@@ -119,7 +119,6 @@ const ExpensePage = () => {
                             <article
                                 className="expense_item"
                                 key={e.id}
-                                onClick={() => navigate(`/expenses/${e.id}`)}
                             >
                                 {/* Expense Actions */}
                                 <div className="expense_actions">
@@ -133,7 +132,7 @@ const ExpensePage = () => {
                                 </div>
 
                                 {/* Expense Information */}
-                                <div className="expense_info">
+                                <div className="expense_info" onClick={() => navigate(`/expenses/${e.id}`)}>
                                     <h3>{e.title}</h3>
 
                                     <p>Detail: {e.detail}</p>

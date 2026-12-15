@@ -1,5 +1,5 @@
 import api from "../api/axios";
-import type { Expense, ExpenseInput } from "../types/types";
+import type { Expense, ExpenseInput, GroupName } from "../types/types";
 
 // GET
 export async function getAllExpenses() {
@@ -20,7 +20,7 @@ export async function createExpense(data: ExpenseInput) {
 }
 
 // PUT
-export async function updateExpense(id: Number, data: Omit<ExpenseInput, 'group_id'>) { // removing a property from an existing type.
+export async function updateExpense(id: Number, data: ExpenseInput) { // removing a property from an existing type.
     const response = await api.put<Expense>(`/expenses/update/${id}`, data);
     return response.data;
 }

@@ -114,7 +114,6 @@
     }
 }
 
-
 .group-detail-back-button {
     display: inline-flex;
     align-items: center;
@@ -147,4 +146,50 @@
 .group-detail-back-button:focus-visible {
     outline: 3px solid #93c5fd;
     outline-offset: 3px;
+}
+
+/* Group Information */
+.expense-detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 18px 20px;
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.expense-detail-group-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.expense-detail-group-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.expense-detail-group-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: rgba(59, 130, 246, 0.12);
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.expense-detail-group-info strong {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
 }

@@ -103,10 +103,9 @@ const GroupPage = () => {
                             <article
                                 className="group_item"
                                 key={group.id}
-                                onClick={() => navigate(`/groups/${group.id}`)}
                             >
                                 {/* Group Information */}
-                                <div className="group_info">
+                                <div className="group_info" onClick={() => navigate(`/groups/${group.id}`)}>
                                     <h3>{group.name}</h3>
 
                                     <p>{group.purpose}</p>

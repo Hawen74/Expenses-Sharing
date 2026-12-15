@@ -1,5 +1,5 @@
 import api from "../api/axios";
-import type { Group, GroupInput } from "../types/types";
+import type { Expense, Group, GroupInput } from "../types/types";
 
 // GET
 export async function getAllGroups() {
@@ -10,6 +10,12 @@ export async function getAllGroups() {
 // GET BY ID
 export async function getGroupById(id: number) {
     const response = await api.get<Group>(`/groups/${id}`);
+    return response.data;
+}
+
+// GET ALL EXPENSES BY GROUP ID
+export async function getAllExpensesById(id: number) {
+    const response = await api.get<Expense[]>(`/groups/${id}`);
     return response.data;
 }
 

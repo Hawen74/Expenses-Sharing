@@ -11,7 +11,8 @@ const ExpenseCreateUpdate = () => {
     const initialData: ExpenseInput = {
         title: '',
         detail: '',
-        total: 0
+        total: 0,
+        group_id: 0
     }
 
     const [data, setData] = useState<ExpenseInput>(initialData);
@@ -26,7 +27,8 @@ const ExpenseCreateUpdate = () => {
                 setData({
                     title: expense.title,
                     detail: expense.detail ?? '',
-                    total: Number(expense.total)
+                    total: Number(expense.total),
+                    group_id: Number(expense.group_id)
                 });
 
             } catch (error) {
@@ -65,10 +67,8 @@ const ExpenseCreateUpdate = () => {
         }
 
         try {
-            const { title, detail, total } = data;
-            const expense = await updateExpense(Number(id), { title, detail, total });
+            await updateExpense(Number(id), data);
             navigate('/expenses');
-
         } catch (error) {
             console.error('Failed to update an expense:', error);
         }
@@ -153,6 +153,21 @@ const ExpenseCreateUpdate = () => {
                             step="0.01"
                             onChange={handleChange}
                             value={data.total}
+                        />
+                    </div>
+
+                    <div className="form_group">
+                        <label htmlFor="group_id">
+                            Group Id:
+                        </label>
+
+                        <input
+                            type="number"
+                            id="group_id"
+                            name="group_id"
+                            placeholder="Enter your Group ID."
+                            onChange={handleChange}
+                            value={data.group_id ?? ''}
                         />
                     </div>
 

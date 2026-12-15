@@ -37,11 +37,13 @@ export interface Expense {
     total: number;
     created_at: Date;
     updated_at: Date;
-    group_id: number;
+    group_id: number | null;
+    group_name: string | null;
 }
 
 export interface ExpenseInput {
     title: string;
     detail: string;
     total: number;
+    group_id: number | null;
 }

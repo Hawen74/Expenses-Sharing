@@ -59,6 +59,17 @@ const ExpenseById = () => {
                         <strong>${Number(expense?.total ?? 0).toFixed(2)}</strong>
                     </div>
 
+                    <div className="expense-detail-group">
+                        <span className="expense-detail-group-label">
+                            Belongs to Group
+                        </span>
+
+                        <div className="expense-detail-group-info">
+                            <span className="expense-detail-group-icon">👥</span>
+                            <strong>{expense?.group_name ?? 'No group assigned yet'}</strong>
+                        </div>
+                    </div>
+
                     <div className="expense-detail-item">
                         <span className="expense-detail-name">Created At</span>
                         <span className="expense-detail-value">

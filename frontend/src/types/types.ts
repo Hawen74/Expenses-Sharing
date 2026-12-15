@@ -5,13 +5,15 @@ export interface Expense {
     total: number;
     created_at: Date;
     updated_at: Date;
-    group_id: number;
+    group_id: number | null;
+    group_name: string | null;
 }
 
 export interface ExpenseInput {
     title: string;
     detail: string;
     total: number;
+    group_id: number | null;
 }
 
 export interface Group {
@@ -24,6 +26,10 @@ export interface Group {
 export interface GroupInput {
     name: string;
     purpose: string;
+}
+
+export interface GroupName {
+    name: string;
 }
 
 export interface Member {
