@@ -8,6 +8,10 @@ export interface Group {
     purpose: string | null;
 };
 
+export interface GroupWithExpenses extends Group {
+    expenses: Expense[];
+}
+
 export interface GroupInput {
     name: string;
     purpose: string | null;

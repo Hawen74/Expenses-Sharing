@@ -8,6 +8,7 @@ import type { Group } from '../../types/types';
 const GroupPage = () => {
     const navigate = useNavigate();
     const [groups, setGroups] = useState<Group[]>([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function fetchGroups() {
@@ -16,6 +17,8 @@ const GroupPage = () => {
                 setGroups(result);
             } catch (error) {
                 console.error('Failed to fetch groups:', error);
+            } finally {
+                setLoading(false);
             }
         }
 
@@ -35,29 +38,33 @@ const GroupPage = () => {
         if (!confirmed) return;
 
         try {
-            await deleteGroup(Number(id));
-            setGroups((preGroups) => (
-                preGroups.filter((group) => group.id != id)
-            ));
+            await deleteGroup(id);
+
+            setGroups(prevGroups =>
+                prevGroups.filter(group => group.id !== id)
+            );
 
             console.log('Group deleted successfully.');
-
         } catch (error) {
             console.error('Failed to delete group:', error);
         }
     }
 
-
     return (
         <main className="group_page">
 
-            {/* Page Header */}
+            {/* PAGE HEADER */}
             <header className="group_header">
                 <div className="group_header_info">
-                    <h1>Group Page</h1>
+                    <span className="group_page_label">
+                        EXPENSE SHARING
+                    </span>
+
+                    <h1>My Groups</h1>
 
                     <p>
-                        Manage all groups that you have created.
+                        Organize your expenses and manage your
+                        groups in one place.
                     </p>
                 </div>
 
@@ -69,7 +76,7 @@ const GroupPage = () => {
                     >
                         + Create Group
                     </button>
-                    
+
                     <button
                         type="button"
                         className="back_button"
@@ -80,52 +87,108 @@ const GroupPage = () => {
                 </div>
             </header>
 
-            {/* Group List */}
-            <section className="group_section">
-                <h2>All Groups</h2>
+            {/* GROUP SUMMARY */}
+            <section className="group_summary">
+                <div className="group_summary_card">
+                    <div className="group_summary_icon">
+                        G
+                    </div>
 
-                {groups.length === 0 ? (
-                    <div className="member_empty_state">
-                        <h3>No Groups yet</h3>
-                        <p>Add your first group to get started.</p>
+                    <div>
+                        <span>Total Groups</span>
+                        <h2>{groups.length}</h2>
+                    </div>
+                </div>
+            </section>
+
+            {/* GROUP LIST */}
+            <section className="group_section">
+                <div className="group_section_header">
+                    <div>
+                        <h2>All Groups</h2>
+                        <p>View and manage your expense-sharing groups.</p>
+                    </div>
+
+                    <span className="group_count">
+                        {groups.length} Groups
+                    </span>
+                </div>
+
+                {loading ? (
+                    <div className="group_empty_state">
+                        <p>Loading groups...</p>
+                    </div>
+                ) : groups.length === 0 ? (
+                    <div className="group_empty_state">
+                        <div className="group_empty_icon">G</div>
+
+                        <h3>No Groups Yet</h3>
+
+                        <p>
+                            You haven't created any groups.
+                            Create your first group to get started.
+                        </p>
 
                         <button
                             type="button"
-                            className="member_add_button"
+                            className="create_button"
                             onClick={() => navigate('/groups/create')}
                         >
-                            + Create Group
+                            + Create Your First Group
                         </button>
                     </div>
                 ) : (
                     <div className="group_list">
-                        {groups.map((group) => (
+                        {groups.map(group => (
                             <article
                                 className="group_item"
                                 key={group.id}
                             >
-                                {/* Group Information */}
-                                <div className="group_info" onClick={() => navigate(`/groups/${group.id}`)}>
+                                <div className="group_item_top">
+                                    <div className="group_item_icon">
+                                        G
+                                    </div>
+                                </div>
+
+                                <div className="group_info">
                                     <h3>{group.name}</h3>
 
-                                    <p>{group.purpose}</p>
+                                    <p className="group_purpose">
+                                        {group.purpose ||
+                                            'No purpose specified'}
+                                    </p>
 
-                                    <p>
-                                        Created at:{' '}
-                                        {new Date(group.created_at).toLocaleDateString('en-US', {
+                                    <span className="group_created">
+                                        Created on{' '}
+                                        {new Date(
+                                            group.created_at
+                                        ).toLocaleDateString('en-US', {
                                             month: 'short',
                                             day: 'numeric',
                                             year: 'numeric'
                                         })}
-                                    </p>
+                                    </span>
                                 </div>
 
-                                {/* Group Actions */}
                                 <div className="group_actions">
                                     <button
                                         type="button"
+                                        className="view_button"
+                                        onClick={() =>
+                                            navigate(`/groups/${group.id}`)
+                                        }
+                                    >
+                                        View Details →
+                                    </button>
+
+                                    <button
+                                        type="button"
                                         className="update_button"
-                                        onClick={() => navigate(`/groups/update/${group.id}`)}
+                                        onClick={() =>
+                                            navigate(
+                                                `/groups/update/${group.id}`
+                                            )
+                                        }
                                     >
                                         Update
                                     </button>
@@ -133,7 +196,9 @@ const GroupPage = () => {
                                     <button
                                         type="button"
                                         className="delete_button"
-                                        onClick={() => handleDelete(group.id)}
+                                        onClick={() =>
+                                            handleDelete(group.id)
+                                        }
                                     >
                                         Delete
                                     </button>
@@ -142,10 +207,9 @@ const GroupPage = () => {
                         ))}
                     </div>
                 )}
-
             </section>
 
-        </main >
+        </main>
     );
 };
 

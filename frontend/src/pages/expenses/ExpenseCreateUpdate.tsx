@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { createExpense, getExpenseById, updateExpense } from '../../services/expense.service';
 import { useNavigate, useParams } from 'react-router-dom';
 import '../../css/expenses/expensecreateupdate.css';
-import type { ExpenseInput } from '../../types/types';
+import type { Group, ExpenseInput } from '../../types/types';
+import { getAllGroups } from '../../services/group.service';
+
 const ExpenseCreateUpdate = () => {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -16,6 +18,7 @@ const ExpenseCreateUpdate = () => {
     }
 
     const [data, setData] = useState<ExpenseInput>(initialData);
+    const [groups, setGroups] = useState<Group[]>();
 
     useEffect(() => {
         if (!id) return;
@@ -36,17 +39,29 @@ const ExpenseCreateUpdate = () => {
             }
         }
 
+        async function fetchGroups() {
+            try {
+                const result = await getAllGroups();
+                setGroups(result);
+            } catch (error) {
+                console.error('Failed to fetch groups:', error);
+            }
+        }
+
+        fetchGroups();
         fetchExpense();
     }, [id]);
 
-    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+    function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
         const { name, value } = e.target;
 
         setData(prev => ({
             ...prev,
-            [name]: name === 'total' || name === 'group_id'
-                ? Number(value)
-                : value
+            [name]: name === 'group_id'
+                ? value === '' ? null : Number(value)
+                : name === 'total'
+                    ? Number(value)
+                    : value
         }));
     }
 
@@ -158,17 +173,22 @@ const ExpenseCreateUpdate = () => {
 
                     <div className="form_group">
                         <label htmlFor="group_id">
-                            Group Id:
+                            Assign Group:
                         </label>
 
-                        <input
-                            type="number"
+                        <select
                             id="group_id"
-                            name="group_id"
-                            placeholder="Enter your Group ID."
+                            name='group_id'
                             onChange={handleChange}
                             value={data.group_id ?? ''}
-                        />
+                        >
+                            <option value=''>-- Select a group --</option>
+                            {groups?.map(group => (
+                                <option key={group.id} value={group.id}>
+                                    {group.name}
+                                </option>
+                            ))}
+                        </select>
                     </div>
 
                     <button type="submit">

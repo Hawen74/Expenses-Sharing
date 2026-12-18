@@ -1,5 +1,5 @@
 import pool from '../db/database_es.js'
-import type { Expense, ExpenseInput, Group, GroupName } from '../types/types.js';
+import type { Expense, ExpenseInput, Group } from '../types/types.js';
 import type { Request, Response } from 'express';
 import { parseId } from '../utils/parseId.js';
 import { group } from 'node:console';

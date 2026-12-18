@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import pool from "../db/database_es.js";
-import type { Expense, Group, GroupInput } from "../types/types.js";
+import type { Expense, Group, GroupInput, GroupWithExpenses } from "../types/types.js";
 import { parseId } from "../utils/parseId.js";
 
 export async function getAllGroups(req: Request, res: Response) {
@@ -31,41 +31,41 @@ export async function getGroupById(req: Request, res: Response) {
     }
 
     try {
-        const result = await pool.query<Group>(`SELECT * FROM groups WHERE id = $1`, [id])
-
-        if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Group not found.' });
-        }
-
-        return res.status(200).json(result.rows[0]);
-    } catch (error) {
-        console.error('Cannot get a group by ID:', error);
-        res.status(500).json({ error: 'Failed to get a group by ID.' });
-    }
-}
-
-export async function getAllExpensesByGroup(req: Request, res: Response) {
-    const groupId = typeof req.params.id === 'string'
-        ? parseId(req.params.id)
-        : null;
-
-    if (groupId === null) {
-        return res.status(400).json({ error: 'Invalid Group ID.' });
-    }
-
-    try {
-        const result = await pool.query<Expense>(
-            `SELECT * FROM expenses WHERE group_id = $1 ORDER BY id`,
-            [groupId]
+        // 1. Get group information
+        const groupResult = await pool.query<Group>(
+            `SELECT * FROM groups WHERE id = $1`,
+            [id]
         );
 
-        return res.status(200).json(result.rows);
+        const group = groupResult.rows[0];
+
+        if (!group) {
+            return res.status(404).json({
+                error: 'Group not found.'
+            });
+        }
+
+        // 2. Get expenses belonging to this group
+        const expensesResult = await pool.query<Expense>(
+            `SELECT * FROM expenses
+             WHERE group_id = $1
+             ORDER BY id`,
+            [id]
+        );
+
+        // 3. Return group and expenses together
+        const response: GroupWithExpenses = {
+            ...group,
+            expenses: expensesResult.rows
+        };
+
+        return res.status(200).json(response);
 
     } catch (error) {
-        console.error('Cannot get expenses belonging to this group:', error);
+        console.error('Cannot get group by ID:', error);
 
         return res.status(500).json({
-            error: 'Failed to get expenses belonging to this group.'
+            error: 'Failed to get group by ID.'
         });
     }
 }

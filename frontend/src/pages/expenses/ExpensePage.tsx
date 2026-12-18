@@ -98,7 +98,7 @@ const ExpensePage = () => {
 
             {/* Expense List */}
             <section className="expense_section">
-                <h2>All Expenses</h2>
+                <h2>All Expenses ({expenses.length})</h2>
 
                 {expenses.length === 0 ? (
                     <div className="member_empty_state">

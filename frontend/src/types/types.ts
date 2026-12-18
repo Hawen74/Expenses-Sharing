@@ -1,12 +1,12 @@
 export interface Expense {
-    id: number;
-    title: string;
-    detail: string;
-    total: number;
-    created_at: Date;
-    updated_at: Date;
-    group_id: number | null;
-    group_name: string | null;
+    id: number
+    title: string
+    detail: string
+    total: number
+    created_at: Date
+    updated_at: Date
+    group_id: number | null
+    group_name?: string | null
 }
 
 export interface ExpenseInput {
@@ -28,8 +28,8 @@ export interface GroupInput {
     purpose: string;
 }
 
-export interface GroupName {
-    name: string;
+export interface GroupWithExpenses extends Group {
+    expenses: Expense[];
 }
 
 export interface Member {
